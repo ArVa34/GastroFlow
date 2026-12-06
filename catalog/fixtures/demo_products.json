@@ -1,0 +1,389 @@
+[
+  {
+    "model": "catalog.category",
+    "pk": 1,
+    "fields": {
+      "name": "Print & QR products",
+      "parent": null
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 2,
+    "fields": {
+      "name": "Digital products",
+      "parent": null
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 3,
+    "fields": {
+      "name": "Services",
+      "parent": null
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 4,
+    "fields": {
+      "name": "Table cards",
+      "parent": 1
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 5,
+    "fields": {
+      "name": "Table stands",
+      "parent": 1
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 6,
+    "fields": {
+      "name": "Stickers",
+      "parent": 1
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 7,
+    "fields": {
+      "name": "Window posters",
+      "parent": 1
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 8,
+    "fields": {
+      "name": "Menu templates",
+      "parent": 2
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 9,
+    "fields": {
+      "name": "Setup & design",
+      "parent": 3
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 1,
+    "fields": {
+      "category": 4,
+      "name": "Flat QR Table Card A6, Matte (pack of 10)",
+      "description": "Flat A6 cards (10.5 x 14.8 cm) printed with your logo, your QR code and the table number. Matte 350 g paper with no glare under restaurant lights.",
+      "price": "24.90",
+      "image": "items/card-a6-matte.webp",
+      "is_digital": false,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 2,
+    "fields": {
+      "category": 4,
+      "name": "Flat QR Table Card A6, Gloss (pack of 10)",
+      "description": "The same A6 card with a gloss finish that makes dark designs and strong colours stand out. 350 g paper, easy to wipe clean.",
+      "price": "26.90",
+      "image": "items/card-a6-gloss.webp",
+      "is_digital": false,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 3,
+    "fields": {
+      "category": 4,
+      "name": "Kraft Paper QR Card (pack of 10)",
+      "description": "Recycled brown kraft paper with dark print, for cafes and bakeries with a natural look. A6 size.",
+      "price": "22.90",
+      "image": "items/card-kraft.webp",
+      "is_digital": false,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 4,
+    "fields": {
+      "category": 4,
+      "name": "Waterproof QR Card for Beach Bars (pack of 10)",
+      "description": "Laminated plastic card with rounded corners that survives sun, sea water and spilled drinks. A6 size, made for beach bars and terraces.",
+      "price": "34.90",
+      "image": "items/card-waterproof.webp",
+      "is_digital": false,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 5,
+    "fields": {
+      "category": 4,
+      "name": "Flat QR Table Card A5, Matte (pack of 10)",
+      "description": "Larger A5 card (14.8 x 21 cm) for counters and entrances, with room for a short welcome message. Matte 350 g paper.",
+      "price": "29.90",
+      "image": "items/card-a5-matte.webp",
+      "is_digital": false,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 6,
+    "fields": {
+      "category": 5,
+      "name": "Acrylic Table Stand A6",
+      "description": "Clear acrylic stand that holds one A6 card upright. Easy to clean, and the card slides out when your design changes.",
+      "price": "12.90",
+      "image": "items/stand-acrylic.webp",
+      "is_digital": false,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 7,
+    "fields": {
+      "category": 5,
+      "name": "Oak Wood Table Stand",
+      "description": "Solid oak block with a slot for an A6 card. A warm look for tavernas, wine bars and cafes.",
+      "price": "16.90",
+      "image": "items/stand-oak.webp",
+      "is_digital": false,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 8,
+    "fields": {
+      "category": 5,
+      "name": "Black Metal Table Stand",
+      "description": "Heavy black metal base with a clip for A6 cards. It stays put on windy terraces.",
+      "price": "14.90",
+      "image": "items/stand-metal.webp",
+      "is_digital": false,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 9,
+    "fields": {
+      "category": 6,
+      "name": "Round QR Table Sticker (pack of 20)",
+      "description": "Round 12 cm stickers that go straight on the table, with your QR code and table number. Wipe-clean laminate.",
+      "price": "18.90",
+      "image": "items/sticker-round.webp",
+      "is_digital": false,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 10,
+    "fields": {
+      "category": 6,
+      "name": "Outdoor Vinyl QR Sticker (pack of 10)",
+      "description": "Weatherproof square vinyl stickers for outdoor tables, umbrellas and walls, with UV-resistant colours.",
+      "price": "21.90",
+      "image": "items/sticker-vinyl.webp",
+      "is_digital": false,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 11,
+    "fields": {
+      "category": 6,
+      "name": "Clear Window QR Sticker",
+      "description": "Transparent sticker for your front window or door, so people can read the menu before they walk in.",
+      "price": "9.90",
+      "image": "items/sticker-window.webp",
+      "is_digital": false,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 12,
+    "fields": {
+      "category": 7,
+      "name": "A3 Window Poster",
+      "description": "A3 poster (29.7 x 42 cm) with a large QR code for your window or entrance. Printed on 200 g satin paper.",
+      "price": "11.90",
+      "image": "items/poster-a3.webp",
+      "is_digital": false,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 13,
+    "fields": {
+      "category": 7,
+      "name": "A2 Window Poster",
+      "description": "A2 poster (42 x 59.4 cm) for large windows and street-food counters, readable from across the street.",
+      "price": "15.90",
+      "image": "items/poster-a2.webp",
+      "is_digital": false,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 14,
+    "fields": {
+      "category": 8,
+      "name": "Elegant Dark Menu Template",
+      "description": "Dark menu design with gold accents for fine dining, wine bars and cocktail bars. Buying it unlocks this design in GastroFlow Studio.",
+      "price": "49.00",
+      "image": "items/template-elegant-dark.webp",
+      "is_digital": true,
+      "is_available": true,
+      "theme": "elegant-dark",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 15,
+    "fields": {
+      "category": 8,
+      "name": "Light Brunch Menu Template",
+      "description": "Bright, friendly menu design with coral price tags for brunch places and specialty coffee shops. Unlocks this design in Studio.",
+      "price": "49.00",
+      "image": "items/template-light-brunch.webp",
+      "is_digital": true,
+      "is_available": true,
+      "theme": "light-brunch",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 16,
+    "fields": {
+      "category": 8,
+      "name": "Street Food Menu Template",
+      "description": "Bold yellow-on-black menu design with dish photos for burgers, hot dogs and street food. Unlocks this design in Studio.",
+      "price": "49.00",
+      "image": "items/template-street-food.webp",
+      "is_digital": true,
+      "is_available": true,
+      "theme": "street-food",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 17,
+    "fields": {
+      "category": 8,
+      "name": "Beach Bar Menu Template",
+      "description": "Sea-blue menu design with fold-out sections for beach bars and pool bars, with room for two languages. Unlocks this design in Studio.",
+      "price": "59.00",
+      "image": "items/template-beach-bar.webp",
+      "is_digital": true,
+      "is_available": true,
+      "theme": "beach-bar",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 18,
+    "fields": {
+      "category": 8,
+      "name": "Italian Light Menu Template",
+      "description": "Clean white menu design with serif headings for pizzerias and trattorias. Unlocks this design in Studio.",
+      "price": "49.00",
+      "image": "items/template-italian-light.webp",
+      "is_digital": true,
+      "is_available": true,
+      "theme": "italian-light",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 19,
+    "fields": {
+      "category": 9,
+      "name": "Done-for-you Menu Setup",
+      "description": "We type in your dishes and prices, style your template with your logo and test your QR code. Ready in 2 working days.",
+      "price": "89.00",
+      "image": "items/service-setup.webp",
+      "is_digital": true,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 20,
+    "fields": {
+      "category": 9,
+      "name": "Menu Photography Session",
+      "description": "A photographer visits your restaurant for 2 hours and delivers 20 edited dish photos for your menu.",
+      "price": "149.00",
+      "image": "items/service-photo.webp",
+      "is_digital": true,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 21,
+    "fields": {
+      "category": 9,
+      "name": "Menu Translation (EN, DE, FR, IT)",
+      "description": "Your menu translated into English, German, French and Italian by native speakers, ready for tourists.",
+      "price": "39.00",
+      "image": "items/service-translation.webp",
+      "is_digital": true,
+      "is_available": true,
+      "theme": "",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  }
+]
