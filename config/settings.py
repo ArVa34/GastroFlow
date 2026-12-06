@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # GastroFlow apps
     "core",
+    "catalog",
 ]
 
 MIDDLEWARE = [
