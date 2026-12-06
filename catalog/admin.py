@@ -11,6 +11,6 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Item)
 class ItemAdmin(admin.ModelAdmin):
-    list_display = ["name", "category", "price", "is_vegan", "is_spicy", "is_available"]
-    list_filter = ["category", "is_vegan", "is_spicy", "is_available"]
+    list_display = ["name", "category", "price", "is_digital", "theme", "is_available"]
+    list_filter = ["category", "is_digital", "is_available"]
     search_fields = ["name", "description"]

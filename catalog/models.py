@@ -3,10 +3,20 @@ from decimal import Decimal
 from django.core.validators import MinValueValidator
 from django.db import models
 
+# The 5 menu designs from the static site. The first value matches the CSS class
+# in menu-theme.css (theme-elegant-dark, ...), the second is shown to people.
+THEMES = [
+    ("elegant-dark", "Elegant Dark"),
+    ("light-brunch", "Light Brunch"),
+    ("street-food", "Street Food"),
+    ("beach-bar", "Beach Bar"),
+    ("italian-light", "Italian Light"),
+]
+
 
 class Category(models.Model):
     name = models.CharField(max_length=80)
-    # A category with a parent is a sub-category, e.g. Food -> Burgers.
+    # A category with a parent is a sub-category, e.g. Print & QR -> Table cards.
     # PROTECT: a category that still has sub-categories cannot be deleted by mistake.
     parent = models.ForeignKey(
         "self",
@@ -21,30 +31,32 @@ class Category(models.Model):
         verbose_name_plural = "categories"
 
     def __str__(self):
-        # Shows "Food › Burgers" in dropdowns, so sub-categories are easy to tell apart
+        # Shows "Print & QR › Table cards" in dropdowns, so sub-categories are easy to tell apart
         if self.parent:
             return f"{self.parent.name} › {self.name}"
         return self.name
 
 
 class Item(models.Model):
-    # PROTECT: a category that still has dishes cannot be deleted, so no dish is lost
+    # PROTECT: a category that still has products cannot be deleted, so no product is lost
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="items")
     name = models.CharField(max_length=100)
-    # Search looks in the name AND the description (ingredients), as the brief asks
-    description = models.TextField(help_text="Ingredients and a short description.")
+    # Search looks in the name AND the description, as the brief asks
+    description = models.TextField()
     # DecimalField, not FloatField: money must not have rounding errors
     price = models.DecimalField(
-        max_digits=6,
+        max_digits=7,
         decimal_places=2,
         validators=[MinValueValidator(Decimal("0.01"))],
     )
     # ImageField needs Pillow; files are saved in media/items/
     image = models.ImageField(upload_to="items/")
-    is_vegan = models.BooleanField(default=False)
-    is_spicy = models.BooleanField(default=False)
-    # Waiters untick this when a dish is sold out
+    # Digital products (templates, services) need no delivery address
+    is_digital = models.BooleanField(default=False)
+    # Staff untick this to stop selling a product without deleting it
     is_available = models.BooleanField(default=True)
+    # Filled only for menu templates: which design buying this product unlocks in Studio
+    theme = models.CharField(max_length=20, choices=THEMES, blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
