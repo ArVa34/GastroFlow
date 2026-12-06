@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero rounded-4 p-4 p-md-5 mb-5">
+  <p class="hero-kicker mb-2">QR menu &amp; table ordering</p>
+  <h1 class="display-5">Scan, browse, order from your table.</h1>
+  <p class="lead mb-0">GastroFlow turns every table into a menu: no waiting for the waiter, no out-of-date paper menus.</p>
+</section>
+
+<section aria-labelledby="how-title">
+  <h2 id="how-title" class="h3 mb-4">How it works</h2>
+  <div class="row g-4">
+    {% for step in steps %}
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <h3 class="h5">{{ step.title }}</h3>
+            <p class="mb-0">{{ step.text }}</p>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

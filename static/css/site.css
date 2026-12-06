@@ -1,0 +1,65 @@
+/* GastroFlow brand colours and fonts, taken from the original static site */
+:root {
+  --gf-navy: #0A2342;
+  --gf-coral: #FF6F61;
+  --gf-coral-dark: #e85a4c;
+  --gf-light: #F8F9FA;
+  --gf-text: #2D3436;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  color: var(--gf-text);
+  background: var(--gf-light);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* main grows to fill the screen, so the footer stays at the bottom on short pages */
+main {
+  flex: 1;
+}
+
+h1, h2, h3, .navbar-brand {
+  font-family: "Playfair Display", serif;
+}
+
+h1, h2, h3 {
+  color: var(--gf-navy);
+}
+
+a {
+  color: var(--gf-navy);
+}
+
+.navbar-gf,
+.footer-gf,
+.hero {
+  background: var(--gf-navy);
+  color: #fff;
+}
+
+.footer-gf a,
+.hero h1 {
+  color: #fff;
+}
+
+.hero-kicker {
+  color: var(--gf-coral);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+}
+
+/* Coral button with navy text: white text on coral fails the 4.5:1 contrast rule */
+.btn-gf {
+  --bs-btn-bg: var(--gf-coral);
+  --bs-btn-border-color: var(--gf-coral);
+  --bs-btn-color: var(--gf-navy);
+  --bs-btn-hover-bg: var(--gf-coral-dark);
+  --bs-btn-hover-border-color: var(--gf-coral-dark);
+  --bs-btn-hover-color: var(--gf-navy);
+  font-weight: 600;
+}
