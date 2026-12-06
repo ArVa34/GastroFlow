@@ -1,0 +1,13 @@
+<article class="card h-100 border-0 shadow-sm product-card">
+  <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.name }}" width="800" height="800" loading="lazy">
+  <div class="card-body d-flex flex-column">
+    <p class="small text-body-secondary mb-1">
+      {{ item.category.name }}{% if item.is_digital %} · Digital{% endif %}
+    </p>
+    <h2 class="h6 card-title">
+      {# stretched-link makes the whole card clickable through this one link #}
+      <a href="{% url 'catalog:item_detail' item.pk %}" class="stretched-link text-decoration-none">{{ item.name }}</a>
+    </h2>
+    <p class="fw-semibold mt-auto mb-0">€{{ item.price }}</p>
+  </div>
+</article>

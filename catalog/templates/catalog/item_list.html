@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{% if category %}{{ category.name }}{% else %}Shop{% endif %}{% endblock %}
+
+{% block content %}
+<h1 class="mb-1">{% if category %}{{ category.name }}{% else %}All products{% endif %}</h1>
+<p class="text-body-secondary mb-4">{{ items|length }} product{{ items|length|pluralize }}</p>
+
+<div class="row g-4">
+  <aside class="col-lg-3" aria-labelledby="categories-title">
+    <h2 id="categories-title" class="h5">Categories</h2>
+    <div class="list-group category-nav">
+      <a href="{% url 'catalog:item_list' %}"
+         class="list-group-item list-group-item-action {% if not category %}active{% endif %}"
+         {% if not category %}aria-current="page"{% endif %}>All products</a>
+      {% for top in top_categories %}
+        <a href="{% url 'catalog:category' top.pk %}"
+           class="list-group-item list-group-item-action fw-semibold {% if category == top %}active{% endif %}"
+           {% if category == top %}aria-current="page"{% endif %}>{{ top.name }}</a>
+        {% for sub in top.children.all %}
+          <a href="{% url 'catalog:category' sub.pk %}"
+             class="list-group-item list-group-item-action ps-4 {% if category == sub %}active{% endif %}"
+             {% if category == sub %}aria-current="page"{% endif %}>{{ sub.name }}</a>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </aside>
+
+  <section class="col-lg-9" aria-label="Products">
+    <div class="row g-4">
+      {% for item in items %}
+        <div class="col-sm-6 col-xl-4">
+          {% include "partials/_item_card.html" %}
+        </div>
+      {% empty %}
+        <p>No products in this category yet.</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

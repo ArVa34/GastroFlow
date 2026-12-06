@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.name }}{% endblock %}
+
+{% block content %}
+<nav aria-label="Breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'catalog:item_list' %}">Shop</a></li>
+    {% if item.category.parent %}
+      <li class="breadcrumb-item"><a href="{% url 'catalog:category' item.category.parent.pk %}">{{ item.category.parent.name }}</a></li>
+    {% endif %}
+    <li class="breadcrumb-item"><a href="{% url 'catalog:category' item.category.pk %}">{{ item.category.name }}</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ item.name }}</li>
+  </ol>
+</nav>
+
+<div class="row g-5 mb-5">
+  <div class="col-md-6">
+    <img src="{{ item.image.url }}" class="img-fluid rounded-4 shadow-sm" alt="{{ item.name }}" width="800" height="800">
+  </div>
+  <div class="col-md-6">
+    <h1>{{ item.name }}</h1>
+    <p class="fs-3 fw-semibold">€{{ item.price }}</p>
+    <p>
+      {% if item.is_digital %}
+        <span class="badge text-bg-info">Digital · instant access</span>
+      {% else %}
+        <span class="badge text-bg-secondary">Physical · shipped to you</span>
+      {% endif %}
+    </p>
+    <p>{{ item.description }}</p>
+    {# Add to cart (section 9) and the star rating (section 10) will go here #}
+  </div>
+</div>
+
+{% if related %}
+<section aria-labelledby="related-title">
+  <h2 id="related-title" class="h4 mb-3">More in {{ item.category.name }}</h2>
+  <div class="row g-4">
+    {% for other in related %}
+      <div class="col-sm-6 col-lg-4">
+        {% include "partials/_item_card.html" with item=other %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

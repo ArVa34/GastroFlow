@@ -3,14 +3,18 @@
   --gf-navy: #0A2342;
   --gf-coral: #FF6F61;
   --gf-coral-dark: #e85a4c;
-  --gf-light: #F8F9FA;
+
+  /* Page colours: dark mode (section 14b) gives these new values */
+  --gf-bg: #F8F9FA;
   --gf-text: #2D3436;
+  --gf-heading: #0A2342;
+  --gf-link: #0A2342;
 }
 
 body {
   font-family: "Inter", sans-serif;
   color: var(--gf-text);
-  background: var(--gf-light);
+  background: var(--gf-bg);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -26,13 +30,14 @@ h1, h2, h3, .navbar-brand {
 }
 
 h1, h2, h3 {
-  color: var(--gf-navy);
+  color: var(--gf-heading);
 }
 
 a {
-  color: var(--gf-navy);
+  color: var(--gf-link);
 }
 
+/* Navbar, footer and hero stay navy in both light and dark mode */
 .navbar-gf,
 .footer-gf,
 .hero {
@@ -62,4 +67,29 @@ a {
   --bs-btn-hover-border-color: var(--gf-coral-dark);
   --bs-btn-hover-color: var(--gf-navy);
   font-weight: 600;
+}
+
+/* Product cards: square photos and a small lift on hover */
+.product-card img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.product-card .card-title a {
+  color: inherit;
+}
+
+.product-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.75rem 1.5rem rgba(10, 35, 66, 0.15) !important;
+}
+
+/* The selected category in the sidebar uses the brand navy */
+.category-nav .list-group-item.active {
+  background: var(--gf-navy);
+  border-color: var(--gf-navy);
 }
