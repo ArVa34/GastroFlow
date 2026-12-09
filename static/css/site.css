@@ -93,3 +93,10 @@ a {
   background: var(--gf-navy);
   border-color: var(--gf-navy);
 }
+
+/* Pagination in the brand navy instead of Bootstrap blue */
+.pagination {
+  --bs-pagination-color: var(--gf-link);
+  --bs-pagination-active-bg: var(--gf-navy);
+  --bs-pagination-active-border-color: var(--gf-navy);
+}
