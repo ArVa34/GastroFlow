@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Access denied{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+  <p class="hero-kicker mb-2">Error 403</p>
+  <h1 class="mb-3">You don't have access to this page</h1>
+  <p class="lead text-body-secondary mb-4">
+    Studio is for owners who have bought a menu template. The back-office is for GastroFlow staff.
+  </p>
+  <a href="{% url 'catalog:item_list' %}?product_type=digital" class="btn btn-gf">See menu templates</a>
+  <a href="{% url 'core:home' %}" class="btn btn-outline-secondary ms-2">Back to home</a>
+</div>
+{% endblock %}

@@ -100,3 +100,12 @@ a {
   --bs-pagination-active-bg: var(--gf-navy);
   --bs-pagination-active-border-color: var(--gf-navy);
 }
+
+/* Coral text on the light page: a darker coral that passes 4.5:1 contrast */
+main .hero-kicker {
+  color: #C8473B;
+}
+
+main .hero .hero-kicker {
+  color: var(--gf-coral);
+}
