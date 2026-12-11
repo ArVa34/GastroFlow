@@ -114,3 +114,23 @@ main .hero .hero-kicker {
 .qty-input {
   width: 5.5rem;
 }
+
+/* Star rating buttons: grey when empty, amber when chosen */
+.star {
+  border: 0;
+  background: none;
+  padding: 0 0.1rem;
+  font-size: 2rem;
+  line-height: 1;
+  color: #8A939C;
+  cursor: pointer;
+}
+
+.star.filled {
+  color: #B7791F;
+}
+
+.star:hover,
+.star:focus-visible {
+  color: #C8473B;
+}

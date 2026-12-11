@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}{{ item.name }}{% endblock %}
 
@@ -29,7 +30,8 @@
       {% endif %}
     </p>
     <p>{{ item.description }}</p>
-        <form method="post" action="{% url 'orders:cart_add' item.pk %}" class="d-flex gap-3 align-items-end mb-4">
+
+    <form method="post" action="{% url 'orders:cart_add' item.pk %}" class="d-flex gap-3 align-items-end mb-4">
       {% csrf_token %}
       {% if not item.is_digital %}
         <div>
@@ -39,6 +41,30 @@
       {% endif %}
       <button type="submit" class="btn btn-gf btn-lg">Add to cart</button>
     </form>
+
+    <section class="card card-body border-0 shadow-sm" aria-labelledby="rating-title">
+      <h2 id="rating-title" class="h6 mb-2">Customer rating</h2>
+      <p class="mb-2">
+        <span class="fs-4 fw-bold" data-rating-average>{% if rating_count %}{{ rating_average|floatformat:1 }}{% else %}–{% endif %}</span>
+        <span class="text-body-secondary">/ 5 · ratings: <span data-rating-count>{{ rating_count }}</span></span>
+      </p>
+
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'catalog:rate_item' item.pk %}" data-rating-form>
+          {% csrf_token %}
+          <p class="small text-body-secondary mb-1">Your rating:</p>
+          {% for value in star_values %}
+            <button type="submit" name="stars" value="{{ value }}"
+                    class="star {% if value <= user_rating %}filled{% endif %}"
+                    aria-label="Rate {{ value }} out of 5"
+                    aria-pressed="{% if value == user_rating %}true{% else %}false{% endif %}">★</button>
+          {% endfor %}
+          <p class="small mt-1 mb-0" data-rating-message aria-live="polite"></p>
+        </form>
+      {% else %}
+        <p class="small mb-0"><a href="{% url 'accounts:login' %}?next={{ request.path }}">Log in</a> to rate this product.</p>
+      {% endif %}
+    </section>
   </div>
 </div>
 
@@ -54,4 +80,8 @@
   </div>
 </section>
 {% endif %}
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/rating.js' %}" defer></script>
 {% endblock %}
