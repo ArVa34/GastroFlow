@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Checkout</h1>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="h5 mb-3">Your details</h2>
+        {% if not needs_address %}
+          <p class="small text-body-secondary">Your cart has only digital products, so no delivery address is needed.</p>
+        {% endif %}
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include "partials/_form_fields.html" %}
+          <p class="small text-body-secondary">This is a student project: no real payment is taken.</p>
+          <button type="submit" class="btn btn-gf btn-lg">Place order · €{{ total }}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="h5 mb-3">Order summary</h2>
+        <ul class="list-unstyled mb-3">
+          {% for line in lines %}
+            <li class="d-flex justify-content-between py-1">
+              <span>{{ line.quantity }} × {{ line.item.name }}</span>
+              <span>€{{ line.subtotal }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+        <p class="d-flex justify-content-between fw-bold fs-5 border-top pt-3 mb-0">
+          <span>Total</span><span>€{{ total }}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

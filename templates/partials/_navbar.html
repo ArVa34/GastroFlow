@@ -20,6 +20,11 @@
         {% if is_staff_user %}
           <li class="nav-item"><a class="nav-link" href="{% url 'backoffice:dashboard' %}">Back-office</a></li>
         {% endif %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'orders:cart' %}">
+            Cart{% if cart_count %} <span class="badge rounded-pill text-bg-light">{{ cart_count }}<span class="visually-hidden"> items</span></span>{% endif %}
+          </a>
+        </li>
         {% if user.is_authenticated %}
           <li class="nav-item dropdown">
             <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -27,6 +32,7 @@
             </button>
             <ul class="dropdown-menu dropdown-menu-end">
               <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">My profile</a></li>
+              <li><a class="dropdown-item" href="{% url 'orders:order_list' %}">My orders</a></li>
               <li><hr class="dropdown-divider"></li>
               <li>
                 {# Logout must be a POST, so it is a small form styled as a menu item #}

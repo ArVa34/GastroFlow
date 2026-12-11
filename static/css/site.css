@@ -109,3 +109,8 @@ main .hero-kicker {
 main .hero .hero-kicker {
   color: var(--gf-coral);
 }
+
+/* Narrow number box for quantities */
+.qty-input {
+  width: 5.5rem;
+}
