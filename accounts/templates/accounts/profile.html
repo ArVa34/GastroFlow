@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}My profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <h1 class="mb-1">My profile</h1>
+    <p class="text-body-secondary mb-4">
+      Username: <strong>{{ user.username }}</strong> · Member since {{ user.date_joined|date:"j F Y" }}
+    </p>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include "partials/_form_fields.html" %}
+          <button type="submit" class="btn btn-gf">Save changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

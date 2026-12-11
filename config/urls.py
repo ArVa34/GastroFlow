@@ -7,6 +7,8 @@ urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
     path("", include("core.urls")),
     path("", include("catalog.urls")),
+    path("accounts/", include("accounts.urls")),
+
 ]
 
 # On the laptop Django serves uploaded photos itself; static() does nothing when DEBUG

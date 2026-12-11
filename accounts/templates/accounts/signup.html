@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Sign up{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4 p-md-5">
+        <h1 class="h2 mb-2">Create your account</h1>
+        <p class="text-body-secondary mb-4">Buy QR products and menu templates for your restaurant.</p>
+        {# novalidate: show the server's error messages instead of the browser's pop-ups #}
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include "partials/_form_fields.html" %}
+          <button type="submit" class="btn btn-gf w-100">Sign up</button>
+        </form>
+        <p class="mt-3 mb-0 text-center">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     # GastroFlow apps
     "core",
     "catalog",
+    "accounts",
 ]
 
 MIDDLEWARE = [
@@ -99,3 +100,8 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Django calls errors "error", Bootstrap calls the red alert "danger"
 MESSAGE_TAGS = {messages.ERROR: "danger"}
+
+# Where @login_required sends visitors, and where users land after logging in or out
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "accounts:profile"
+LOGOUT_REDIRECT_URL = "core:home"
