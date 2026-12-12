@@ -19,6 +19,7 @@
         {% endif %}
         {% if is_staff_user %}
           <li class="nav-item"><a class="nav-link" href="{% url 'backoffice:dashboard' %}">Back-office</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'analytics:dashboard' %}">Analytics</a></li>
         {% endif %}
         <li class="nav-item">
           <a class="nav-link" href="{% url 'orders:cart' %}">
@@ -52,3 +53,4 @@
     </div>
   </div>
 </nav>
+

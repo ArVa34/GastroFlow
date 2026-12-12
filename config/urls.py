@@ -11,6 +11,7 @@ urlpatterns = [
     path("studio/", include("studio.urls")),
     path("backoffice/", include("backoffice.urls")),
     path("orders/", include("orders.urls")),
+    path("analytics/", include("analytics.urls")),
 ]
 
 # On the laptop Django serves uploaded photos itself; static() does nothing when DEBUG

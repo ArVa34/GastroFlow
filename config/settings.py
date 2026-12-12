@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "studio",
     "backoffice",
     "orders",
+    "analytics",
 ]
 
 MIDDLEWARE = [

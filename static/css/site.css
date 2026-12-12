@@ -141,3 +141,9 @@ main .hero .hero-kicker {
   --bs-nav-link-color: var(--gf-link);
   --bs-nav-link-hover-color: var(--gf-navy);
 }
+
+/* Every chart gets the same height on all screen sizes */
+.chart-box {
+  position: relative;
+  height: 280px;
+}

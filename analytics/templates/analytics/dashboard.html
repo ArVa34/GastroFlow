@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Analytics{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="mb-0">Analytics</h1>
+  <a href="{% url 'backoffice:dashboard' %}">Back to the back-office</a>
+</div>
+
+{# The URL of the JSON endpoint comes from {% url %}, so JavaScript never hard-codes it #}
+<form class="card card-body border-0 shadow-sm mb-4" data-analytics-form data-url="{% url 'analytics:data' %}">
+  <div class="row g-3 align-items-end">
+    <div class="col-sm-6 col-lg-3">
+      <label for="{{ form.start.id_for_label }}" class="form-label">{{ form.start.label }}</label>
+      {{ form.start }}
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <label for="{{ form.end.id_for_label }}" class="form-label">{{ form.end.label }}</label>
+      {{ form.end }}
+    </div>
+    <div class="col-sm-8 col-lg-4">
+      <label for="{{ form.category.id_for_label }}" class="form-label">Category</label>
+      {{ form.category }}
+    </div>
+    <div class="col-sm-4 col-lg-2">
+      <button type="submit" class="btn btn-gf w-100">Apply</button>
+    </div>
+  </div>
+  <p class="text-danger small mt-2 mb-0" data-analytics-message role="alert"></p>
+</form>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <p class="small text-body-secondary mb-1">Revenue</p>
+        <p class="fs-3 fw-bold mb-0">€<span data-kpi="revenue">–</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <p class="small text-body-secondary mb-1">Orders</p>
+        <p class="fs-3 fw-bold mb-0" data-kpi="orders">–</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <p class="small text-body-secondary mb-1">Average order</p>
+        <p class="fs-3 fw-bold mb-0">€<span data-kpi="average_order">–</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <section class="col-lg-6" aria-labelledby="chart-revenue-title">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h2 id="chart-revenue-title" class="h5">Revenue per day</h2>
+        <div class="chart-box">
+          <canvas data-chart="revenue_by_day" role="img" aria-label="Line chart of revenue per day"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="col-lg-6" aria-labelledby="chart-sellers-title">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h2 id="chart-sellers-title" class="h5">Top 5 best sellers</h2>
+        <div class="chart-box">
+          <canvas data-chart="best_sellers" role="img" aria-label="Bar chart of the five best-selling products by units sold"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="col-lg-6" aria-labelledby="chart-rated-title">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h2 id="chart-rated-title" class="h5">Top 5 rated products</h2>
+        <div class="chart-box">
+          <canvas data-chart="top_rated" role="img" aria-label="Bar chart of the five best-rated products, average stars out of 5"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="col-lg-6" aria-labelledby="chart-views-title">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h2 id="chart-views-title" class="h5">Product views per category</h2>
+        <div class="chart-box">
+          <canvas data-chart="views_by_category" role="img" aria-label="Doughnut chart of product views per category"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  {# Chart.js first, then our script; defer keeps this order #}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="{% static 'js/analytics.js' %}" defer></script>
+{% endblock %}
