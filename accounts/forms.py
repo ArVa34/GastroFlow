@@ -4,12 +4,18 @@ from django.contrib.auth.models import User
 
 
 class BootstrapFormMixin:
-    """Gives every input of the form Bootstrap's form-control class."""
+    """Gives every input the right Bootstrap class: checkbox, dropdown or text box."""
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field in self.fields.values():
-            field.widget.attrs["class"] = "form-control"
+            widget = field.widget
+            if isinstance(widget, (forms.CheckboxInput, forms.CheckboxSelectMultiple)):
+                widget.attrs["class"] = "form-check-input"
+            elif isinstance(widget, (forms.Select, forms.SelectMultiple)):
+                widget.attrs["class"] = "form-select"
+            else:
+                widget.attrs["class"] = "form-control"
 
 
 class SignUpForm(BootstrapFormMixin, UserCreationForm):

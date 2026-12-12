@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Delete · Back-office{% endblock %}
+
+{% block content %}
+<h1 class="mb-3">Back-office</h1>
+{% include "backoffice/_nav.html" %}
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="h4">Delete “{{ object }}”?</h2>
+        <p>This can't be undone.</p>
+        {% if warning %}<p class="text-danger">{{ warning }}</p>{% endif %}
+        {# Only a POST with the CSRF token deletes; a link alone never does #}
+        <form method="post" class="d-flex gap-2">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Yes, delete</button>
+          <a href="{{ cancel_url }}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

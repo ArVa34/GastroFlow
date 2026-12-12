@@ -8,14 +8,25 @@
 {% endif %}
 
 {% for field in form %}
-  <div class="mb-3">
-    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
-    {{ field }}
-    {% if field.help_text %}
-      <div class="form-text">{{ field.help_text }}</div>
-    {% endif %}
-    {% for error in field.errors %}
-      <div class="invalid-feedback d-block">{{ error }}</div>
-    {% endfor %}
-  </div>
+  {% if field.widget_type == "checkbox" %}
+    {# A single checkbox: the box first, its label beside it #}
+    <div class="form-check mb-3">
+      {{ field }}
+      <label for="{{ field.id_for_label }}" class="form-check-label">{{ field.label }}</label>
+      {% for error in field.errors %}
+        <div class="invalid-feedback d-block">{{ error }}</div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="mb-3">
+      <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}
+        <div class="form-text">{{ field.help_text }}</div>
+      {% endif %}
+      {% for error in field.errors %}
+        <div class="invalid-feedback d-block">{{ error }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
 {% endfor %}

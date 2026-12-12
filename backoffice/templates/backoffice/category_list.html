@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Categories · Back-office{% endblock %}
+
+{% block content %}
+<h1 class="mb-3">Back-office</h1>
+{% include "backoffice/_nav.html" %}
+
+<div class="d-flex justify-content-end mb-3">
+  <a href="{% url 'backoffice:category_create' %}" class="btn btn-gf">Add category</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <caption class="visually-hidden">All categories</caption>
+      <thead>
+        <tr>
+          <th scope="col">Category</th>
+          <th scope="col">Main category</th>
+          <th scope="col" class="text-end">Products</th>
+          <th scope="col"><span class="visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for category in categories %}
+          <tr>
+            <td>{{ category.name }}</td>
+            <td>{% if category.parent %}{{ category.parent.name }}{% else %}<span class="text-body-secondary">— main category</span>{% endif %}</td>
+            <td class="text-end">{{ category.product_count }}</td>
+            <td class="text-end text-nowrap">
+              <a href="{% url 'backoffice:category_edit' category.pk %}" class="btn btn-sm btn-outline-secondary">Edit<span class="visually-hidden"> {{ category.name }}</span></a>
+              <a href="{% url 'backoffice:category_delete' category.pk %}" class="btn btn-sm btn-outline-danger">Delete<span class="visually-hidden"> {{ category.name }}</span></a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

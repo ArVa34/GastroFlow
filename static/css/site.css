@@ -134,3 +134,10 @@ main .hero .hero-kicker {
 .star:focus-visible {
   color: #C8473B;
 }
+
+/* Back-office tabs in the brand navy */
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--gf-navy);
+  --bs-nav-link-color: var(--gf-link);
+  --bs-nav-link-hover-color: var(--gf-navy);
+}

@@ -3,11 +3,45 @@
 {% block title %}Back-office{% endblock %}
 
 {% block content %}
-<h1 class="mb-2">Back-office</h1>
-<p class="lead text-body-secondary">Manage GastroFlow's products, categories and users.</p>
-<div class="card border-0 shadow-sm">
-  <div class="card-body p-4">
-    <p class="mb-0">Management pages will appear here.</p>
+<h1 class="mb-3">Back-office</h1>
+{% include "backoffice/_nav.html" %}
+
+<div class="row g-4">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <p class="small text-body-secondary mb-1">Products</p>
+        <p class="fs-2 fw-bold mb-2">{{ item_count }}</p>
+        <a href="{% url 'backoffice:item_list' %}">Manage products</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <p class="small text-body-secondary mb-1">Categories</p>
+        <p class="fs-2 fw-bold mb-2">{{ category_count }}</p>
+        <a href="{% url 'backoffice:category_list' %}">Manage categories</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <p class="small text-body-secondary mb-1">Users</p>
+        <p class="fs-2 fw-bold mb-2">{{ user_count }}</p>
+        <a href="{% url 'backoffice:user_list' %}">Manage users</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <p class="small text-body-secondary mb-1">Orders</p>
+        <p class="fs-2 fw-bold mb-2">{{ order_count }}</p>
+        <span class="small text-body-secondary">Sales charts come in Analytics</span>
+      </div>
+    </div>
   </div>
 </div>
 {% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} · Back-office{% endblock %}
+
+{% block content %}
+<h1 class="mb-3">Back-office</h1>
+{% include "backoffice/_nav.html" %}
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="h4 mb-4">{{ title }}</h2>
+        {# multipart/form-data is required for the browser to send uploaded images #}
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          {% include "partials/_form_fields.html" %}
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-gf">Save</button>
+            <a href="{{ cancel_url }}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
