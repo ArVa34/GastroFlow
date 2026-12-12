@@ -108,5 +108,5 @@ MESSAGE_TAGS = {messages.ERROR: "danger"}
 
 # Where @login_required sends visitors, and where users land after logging in or out
 LOGIN_URL = "accounts:login"
-LOGIN_REDIRECT_URL = "accounts:profile"
+LOGIN_REDIRECT_URL = "accounts:dashboard"
 LOGOUT_REDIRECT_URL = "core:home"

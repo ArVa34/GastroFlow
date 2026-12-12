@@ -31,6 +31,7 @@
               {{ user.first_name|default:user.username }}
             </button>
             <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="{% url 'accounts:dashboard' %}">My GastroFlow</a></li>
               <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">My profile</a></li>
               <li><a class="dropdown-item" href="{% url 'orders:order_list' %}">My orders</a></li>
               <li><hr class="dropdown-divider"></li>

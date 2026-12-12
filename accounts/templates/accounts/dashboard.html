@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}My GastroFlow{% endblock %}
+
+{% block content %}
+<h1 class="mb-1">Welcome back, {{ user.first_name|default:user.username }}</h1>
+<p class="text-body-secondary mb-4">Your orders, ratings and suggestions in one place.</p>
+
+<div class="row g-3 mb-5">
+  <div class="col-sm-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <p class="small text-body-secondary mb-1">Orders</p>
+        <p class="fs-3 fw-bold mb-0">{{ order_count }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <p class="small text-body-secondary mb-1">Total spent</p>
+        <p class="fs-3 fw-bold mb-0">€{{ total_spent }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <p class="small text-body-secondary mb-1">Products rated</p>
+        <p class="fs-3 fw-bold mb-0">{{ rating_count }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="mb-5" aria-labelledby="picks-title">
+  <h2 id="picks-title" class="h4 mb-3">Picked for you</h2>
+  <div class="row g-4">
+    {% for item in recommendations %}
+      <div class="col-sm-6 col-lg-3">
+        {% include "partials/_item_card.html" with item=item %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="row g-4 mb-5">
+  <section class="col-lg-6" aria-labelledby="viewed-title">
+    <h2 id="viewed-title" class="h4 mb-3">Recently viewed</h2>
+    <ul class="list-group">
+      {% for item in recently_viewed %}
+        <li class="list-group-item d-flex align-items-center gap-3">
+          <img src="{{ item.image.url }}" alt="" width="48" height="48" class="rounded">
+          <a href="{% url 'catalog:item_detail' item.pk %}" class="flex-grow-1">{{ item.name }}</a>
+          <span class="small text-body-secondary">{{ item.last_seen|timesince }} ago</span>
+        </li>
+      {% empty %}
+        <li class="list-group-item">You haven't viewed any products yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="col-lg-6" aria-labelledby="ratings-title">
+    <h2 id="ratings-title" class="h4 mb-3">My ratings</h2>
+    <ul class="list-group">
+      {% for rating in my_ratings %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <a href="{% url 'catalog:item_detail' rating.item.pk %}">{{ rating.item.name }}</a>
+          <span class="fw-semibold">{{ rating.stars }}/5</span>
+        </li>
+      {% empty %}
+        <li class="list-group-item">You haven't rated any products yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+<section aria-labelledby="orders-title">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 id="orders-title" class="h4 mb-0">Latest orders</h2>
+    <a href="{% url 'orders:order_list' %}">All orders</a>
+  </div>
+  {% if recent_orders %}
+    <div class="card border-0 shadow-sm">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <caption class="visually-hidden">Your latest orders</caption>
+          <thead>
+            <tr>
+              <th scope="col">Order</th>
+              <th scope="col">Date</th>
+              <th scope="col" class="text-end">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in recent_orders %}
+              <tr>
+                <td><a href="{% url 'orders:order_detail' order.pk %}">{{ order }}</a></td>
+                <td>{{ order.created_at|date:"j M Y" }}</td>
+                <td class="text-end">€{{ order.total }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% else %}
+    <p>No orders yet. <a href="{% url 'catalog:item_list' %}">Browse the shop</a></p>
+  {% endif %}
+</section>
+{% endblock %}
