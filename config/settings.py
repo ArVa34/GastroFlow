@@ -111,3 +111,14 @@ MESSAGE_TAGS = {messages.ERROR: "danger"}
 LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "accounts:dashboard"
 LOGOUT_REDIRECT_URL = "core:home"
+
+# Extra protection that only makes sense on the live HTTPS site
+if not DEBUG:
+    # Cookies are only sent over HTTPS
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    # Browsers remember to use HTTPS for this site (1 hour to start with)
+    SECURE_HSTS_SECONDS = 3600
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    # Don't send the full address of our pages to other sites
+    SECURE_REFERRER_POLICY = "same-origin"

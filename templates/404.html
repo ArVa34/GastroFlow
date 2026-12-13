@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+  <p class="hero-kicker mb-2">Error 404</p>
+  <h1 class="mb-3">This page isn't on the menu</h1>
+  <p class="lead text-body-secondary mb-4">The address may be wrong, or the page was moved or removed.</p>
+  <a href="{% url 'catalog:item_list' %}" class="btn btn-gf">Browse the shop</a>
+  <a href="{% url 'core:home' %}" class="btn btn-outline-secondary ms-2">Back to home</a>
+</div>
+{% endblock %}
