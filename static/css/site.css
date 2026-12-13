@@ -147,3 +147,37 @@ main .hero .hero-kicker {
   position: relative;
   height: 280px;
 }
+
+/* ---------- Dark mode: new values for the page colours ---------- */
+[data-bs-theme="dark"] {
+  --gf-bg: #0F1720;
+  --gf-text: #DCE3EA;
+  --gf-heading: #F1F4F7;
+  --gf-link: #9CC3FF;
+}
+
+/* On the dark page the brighter coral passes contrast again */
+[data-bs-theme="dark"] main .hero-kicker {
+  color: var(--gf-coral);
+}
+
+/* Selected tabs, categories and pages: a navy that still stands out on the dark page */
+[data-bs-theme="dark"] .category-nav .list-group-item.active,
+[data-bs-theme="dark"] .pagination {
+  --bs-pagination-active-bg: #1F4E8C;
+  --bs-pagination-active-border-color: #1F4E8C;
+}
+
+[data-bs-theme="dark"] .category-nav .list-group-item.active {
+  background: #1F4E8C;
+  border-color: #1F4E8C;
+}
+
+[data-bs-theme="dark"] .nav-pills {
+  --bs-nav-pills-link-active-bg: #1F4E8C;
+}
+
+/* Softer shadow on dark cards */
+[data-bs-theme="dark"] .product-card:hover {
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.5) !important;
+}

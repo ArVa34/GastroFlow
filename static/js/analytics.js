@@ -7,6 +7,8 @@ if (form) {
   const NAVY = "#0A2342";
   const CORAL = "#FF6F61";
   const PALETTE = [NAVY, CORAL, "#2E86AB", "#F2A541", "#5C946E", "#8E7DBE"];
+  
+  Chart.defaults.color = getComputedStyle(document.body).color;
 
   // Creates a chart the first time; afterwards only swaps its data
   function drawChart(key, type, data, label) {
