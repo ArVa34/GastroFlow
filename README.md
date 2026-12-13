@@ -24,11 +24,8 @@ Student project for ITC4214 Internet Programming, built with Django 5.2.
 
 ## Demo accounts
 
-| Role          | Username           | Password       |
-| ------------- | ------------------ | -------------- |
-| Staff (admin) | `arva`             | [arva2027]     |
-| Studio member | `test_studio_user` | [qwerty2027!!] |
-| Customer      | `testuser`         | [qwerty2027!!] |
+There are three demo accounts on the live site: a staff account, a Studio member and a customer.
+Their usernames and passwords are in the links file submitted on Blackboard, not in this repository.
 
 ## Tech stack
 
