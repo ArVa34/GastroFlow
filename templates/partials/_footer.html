@@ -1,9 +1,29 @@
-<footer class="footer-gf py-4">
-  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
-    <p class="mb-0">&copy; {% now "Y" %} GastroFlow · Digital menus for restaurants</p>
-    <div class="d-flex gap-3">
-      <a href="{% url 'core:contact' %}">Contact</a>
-      <a href="{% url 'core:privacy' %}">Privacy policy</a>
+<footer class="footer-gf pt-5 pb-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <p class="footer-brand mb-2">GastroFlow</p>
+        <p class="mb-0">Digital menus and QR products for restaurants, cafés and beach bars.</p>
+      </div>
+      <nav class="col-6 col-md-3" aria-label="Footer">
+        <ul class="list-unstyled d-grid gap-2 mb-0">
+          <li><a href="{% url 'catalog:item_list' %}">Shop</a></li>
+          <li><a href="{% url 'core:contact' %}">Contact</a></li>
+          <li><a href="{% url 'core:privacy' %}">Privacy policy</a></li>
+        </ul>
+      </nav>
+      <div class="col-md-4">
+        <p class="fw-semibold text-white mb-2">Follow the project</p>
+        <a href="https://github.com/ArVa34/GastroFlow" class="btn btn-outline-light d-inline-flex align-items-center gap-2" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          GitHub · ArVa34/GastroFlow
+        </a>
+      </div>
     </div>
+    <p class="small mt-4 mb-0">&copy; {% now "Y" %} GastroFlow · ITC4214 student project</p>
   </div>
 </footer>

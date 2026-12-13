@@ -69,8 +69,9 @@ a {
   font-weight: 600;
 }
 
-/* Product cards: square photos and a small lift on hover */
 .product-card img {
+  /* height: auto so the width/height attributes don't force an 800px-tall image */
+  height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
 }
@@ -180,4 +181,171 @@ main .hero .hero-kicker {
 /* Softer shadow on dark cards */
 [data-bs-theme="dark"] .product-card:hover {
   box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ---------- Home page (design A) ---------- */
+.home-hero {
+  background: var(--gf-navy);
+  color: #fff;
+  padding: 4rem 0 5rem;
+  overflow: hidden;
+}
+
+.home-hero h1 {
+  color: #fff;
+}
+
+.hero-lead,
+.hero-note {
+  color: #C9D3E0;
+}
+
+.hero-note {
+  font-size: 0.95rem;
+}
+
+/* Two phone screenshots that overlap */
+.hero-phones {
+  position: relative;
+  height: 480px;
+}
+
+.hero-phone {
+  position: absolute;
+  width: 62%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 1.5rem;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+
+.hero-phone-back {
+  left: 0;
+  top: 0;
+}
+
+.hero-phone-front {
+  right: 0;
+  bottom: 0;
+}
+
+@media (max-width: 575.98px) {
+  .hero-phones {
+    height: 300px;
+  }
+}
+
+.home-section {
+  padding: 5rem 0;
+}
+
+.section-kicker {
+  color: #C8473B;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.step-number {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gf-navy);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/* The FAQ band uses Bootstrap's page colour: white in light mode, dark grey in dark mode */
+.faq-section {
+  background: var(--bs-body-bg);
+}
+
+.faq-list {
+  border-top: 1px solid var(--bs-border-color);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--gf-heading);
+  padding: 1.25rem 0;
+}
+
+.faq-item p {
+  margin: 0 0 1.25rem;
+}
+
+.cta-band {
+  background: var(--gf-coral);
+  border-radius: 1.5rem;
+  padding: 3rem;
+}
+
+.cta-band h2 {
+  color: var(--gf-navy);
+}
+
+.btn-navy {
+  --bs-btn-bg: var(--gf-navy);
+  --bs-btn-border-color: var(--gf-navy);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: #13315A;
+  --bs-btn-hover-border-color: #13315A;
+  --bs-btn-hover-color: #fff;
+  font-weight: 600;
+}
+
+/* Footer: softer text, white brand name */
+.footer-gf {
+  color: #C9D3E0;
+}
+
+.footer-brand {
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Dark mode for the home page */
+[data-bs-theme="dark"] .section-kicker {
+  color: var(--gf-coral);
+}
+
+[data-bs-theme="dark"] .step-number {
+  background: #1F4E8C;
+}
+
+/* Mobile menu (below the lg breakpoint): everything centred, the user menu too */
+@media (max-width: 991.98px) {
+  .navbar-gf .navbar-collapse {
+    padding: 0.5rem 0 1rem;
+  }
+
+  .navbar-gf .nav-item.dropdown {
+    width: 100%;
+  }
+
+  .navbar-gf .dropdown-toggle {
+    width: 100%;
+    text-align: center;
+  }
+
+  .navbar-gf .dropdown-menu {
+    text-align: center;
+    max-width: 16rem;
+    margin: 0 auto;
+  }
 }

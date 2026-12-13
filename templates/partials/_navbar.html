@@ -11,7 +11,8 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav ms-auto align-items-lg-center">
+      {# Centred in the phone menu; text-lg-start keeps the normal desktop row #}
+      <ul class="navbar-nav ms-auto align-items-center text-center text-lg-start">
         <li class="nav-item"><a class="nav-link" href="{% url 'core:home' %}">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'catalog:item_list' %}">Shop</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'core:contact' %}">Contact</a></li>
@@ -28,6 +29,7 @@
           </a>
         </li>
         <li class="nav-item ms-lg-2 my-2 my-lg-0">
+          {# theme.js changes the text to "Light mode" when the dark theme is on #}
           <button type="button" class="btn btn-sm btn-outline-light" data-theme-toggle>Dark mode</button>
         </li>
         {% if user.is_authenticated %}
@@ -57,4 +59,3 @@
     </div>
   </div>
 </nav>
-
