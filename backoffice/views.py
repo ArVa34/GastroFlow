@@ -7,6 +7,7 @@ from django.urls import reverse
 from accounts.forms import SignUpForm
 from accounts.roles import staff_required
 from catalog.models import Category, Item
+from core.models import ContactMessage
 from orders.models import Order
 
 from .forms import CategoryForm, ItemForm, UserEditForm
@@ -161,4 +162,21 @@ def user_delete(request, pk):
         request, account, "backoffice:user_list",
         protected_message="Other records still use this account.",
         warning="Their orders, ratings and history will be deleted too.",
+    )
+
+
+# ---------- Contact messages ----------
+
+@staff_required
+def message_list(request):
+    contact_messages = ContactMessage.objects.all()
+    return render(request, "backoffice/message_list.html", {"contact_messages": contact_messages})
+
+
+@staff_required
+def message_delete(request, pk):
+    contact_message = get_object_or_404(ContactMessage, pk=pk)
+    return delete_object(
+        request, contact_message, "backoffice:message_list",
+        protected_message="Other records still use this message.",
     )

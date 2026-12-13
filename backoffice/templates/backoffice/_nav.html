@@ -17,5 +17,9 @@
     <a class="nav-link {% if 'user' in current %}active{% endif %}" href="{% url 'backoffice:user_list' %}"
        {% if 'user' in current %}aria-current="page"{% endif %}>Users</a>
   </li>
+  <li class="nav-item">
+    <a class="nav-link {% if 'message' in current %}active{% endif %}" href="{% url 'backoffice:message_list' %}"
+       {% if 'message' in current %}aria-current="page"{% endif %}>Messages</a>
+  </li>
 </ul>
 {% endwith %}

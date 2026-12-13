@@ -1,6 +1,9 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import redirect, render
 
 from catalog.recommender import recommend_for
+
+from .forms import ContactForm
 
 
 def home(request):
@@ -12,10 +15,30 @@ def home(request):
     ]
     return render(request, "core/home.html", {
         "steps": steps,
-        # Visitors get the top-rated products. Logged-in users get their own picks
+        # Visitors get the top-rated products; logged-in users get their own picks
         "recommendations": recommend_for(request.user),
     })
 
 
 def privacy(request):
     return render(request, "core/privacy.html")
+
+
+def contact(request):
+    if request.method == "POST":
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Thank you! We received your message and will reply by email.")
+            # Post/Redirect/Get: a refresh can't send the message twice
+            return redirect("core:contact")
+    else:
+        # Logged-in users don't need to type their name and email again
+        initial = {}
+        if request.user.is_authenticated:
+            initial = {
+                "name": request.user.get_full_name(),
+                "email": request.user.email,
+            }
+        form = ContactForm(initial=initial)
+    return render(request, "core/contact.html", {"form": form})

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Messages · Back-office{% endblock %}
+
+{% block content %}
+<h1 class="mb-3">Back-office</h1>
+{% include "backoffice/_nav.html" %}
+
+{% for contact_message in contact_messages %}
+  <article class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+      <div class="d-flex flex-wrap justify-content-between gap-2">
+        <h2 class="h6 mb-1">{{ contact_message.get_subject_display }}</h2>
+        <span class="small text-body-secondary">{{ contact_message.created_at|date:"j M Y, H:i" }}</span>
+      </div>
+      <p class="small mb-2">
+        From {{ contact_message.name }} ·
+        <a href="mailto:{{ contact_message.email }}">{{ contact_message.email }}</a>
+      </p>
+      {# linebreaksbr keeps the sender's line breaks; the text itself is still escaped #}
+      <p class="mb-2">{{ contact_message.message|linebreaksbr }}</p>
+      <a href="{% url 'backoffice:message_delete' contact_message.pk %}" class="btn btn-sm btn-outline-danger">Delete<span class="visually-hidden"> message from {{ contact_message.name }}</span></a>
+    </div>
+  </article>
+{% empty %}
+  <p>No messages yet.</p>
+{% endfor %}
+{% endblock %}

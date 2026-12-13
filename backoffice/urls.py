@@ -18,4 +18,6 @@ urlpatterns = [
     path("users/add/", views.user_create, name="user_create"),
     path("users/<int:pk>/edit/", views.user_edit, name="user_edit"),
     path("users/<int:pk>/delete/", views.user_delete, name="user_delete"),
+    path("messages/", views.message_list, name="message_list"),
+    path("messages/<int:pk>/delete/", views.message_delete, name="message_delete"),
 ]

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<div class="row g-5">
+  <div class="col-lg-5">
+    <h1 class="mb-3">Contact us</h1>
+    <p class="lead text-body-secondary">Questions about QR products, menu templates or a done-for-you setup? Send us a message.</p>
+    <ul class="list-unstyled mt-4">
+      <li class="mb-2"><strong>Email:</strong> hello@gastroflow.example</li>
+      <li class="mb-2"><strong>Hours:</strong> Monday to Friday, 9:00–17:00</li>
+      <li><strong>Based in:</strong> Athens, Greece</li>
+    </ul>
+  </div>
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include "partials/_form_fields.html" %}
+          <button type="submit" class="btn btn-gf">Send message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
